@@ -1,0 +1,375 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Portfolio{% endblock %}</title>
+
+    <!-- CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        header {
+            background: #222;
+            color: white;
+            padding: 15px 20px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #00adb5;
+        }
+
+        /* MOBILE MENU */
+        .menu-toggle {
+            display: none;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background: #222;
+                flex-direction: column;
+                width: 200px;
+                display: none;
+                padding: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">MyPortfolio</div>
+
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'services' %}">Services</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        {% block content %}
+
+        <style>
+            .hero {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                padding: 40px 0;
+                animation: fadeIn 1.2s ease-in;
+            }
+
+            .hero-text {
+                flex: 1;
+                min-width: 280px;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+                margin-bottom: 10px;
+            }
+
+            .hero-text h2 {
+                color: #00adb5;
+                margin-bottom: 15px;
+                height: 30px;
+            }
+
+            .hero-text p {
+                color: #555;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+
+            .hero-btns a {
+                text-decoration: none;
+                padding: 10px 18px;
+                margin-right: 10px;
+                border-radius: 6px;
+                transition: 0.3s;
+            }
+
+            .btn-primary {
+                background: #00adb5;
+                color: white;
+            }
+
+            .btn-primary:hover {
+                background: #008c94;
+            }
+
+            .btn-outline {
+                border: 2px solid #00adb5;
+                color: #00adb5;
+            }
+
+            .btn-outline:hover {
+                background: #00adb5;
+                color: white;
+            }
+
+            .hero-img img {
+                width: 260px;
+                border-radius: 15px;
+                animation: float 3s ease-in-out infinite;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            }
+
+            /* SERVICES */
+            .services {
+                margin-top: 60px;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 20px;
+            }
+
+            .card {
+                padding: 20px;
+                background: #f9f9f9;
+                border-radius: 12px;
+                text-align: center;
+                transition: 0.3s;
+            }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            }
+
+            /* STATS */
+            .stats {
+                margin-top: 60px;
+                display: flex;
+                justify-content: space-around;
+                text-align: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .stat h3 {
+                font-size: 28px;
+                color: #00adb5;
+            }
+
+            /* ANIMATIONS */
+            @keyframes fadeIn {
+                from {opacity: 0; transform: translateY(20px);}
+                to {opacity: 1; transform: translateY(0);}
+            }
+
+            @keyframes float {
+                0%,100% {transform: translateY(0);}
+                50% {transform: translateY(-10px);}
+            }
+
+            @media(max-width:768px){
+                .hero {
+                    flex-direction: column;
+                    text-align: center;
+                }
+            }
+        </style>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Hi, I'm Rahul Verma 👋</h1>
+                <h2 id="typing"></h2>
+                <p>
+                    Senior Data Scientist & AI Engineer with 10+ years experience and 
+                    25+ years in design & 3D animation. I build intelligent systems 
+                    and beautiful digital experiences.
+                </p>
+
+                <div class="hero-btns">
+                    <a href="{% url 'about' %}" class="btn-primary">About Me</a>
+                    <a href="{% url 'contact' %}" class="btn-outline">Hire Me</a>
+                </div>
+            </div>
+
+            <div class="hero-img">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="profile">
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services">
+            <div class="card">
+                <h3>AI & ML Solutions</h3>
+                <p>Building scalable machine learning models and AI systems.</p>
+            </div>
+
+            <div class="card">
+                <h3>Django Development</h3>
+                <p>Full-stack web apps with secure and scalable backend.</p>
+            </div>
+
+            <div class="card">
+                <h3>3D Animation</h3>
+                <p>High-quality animations and creative visual storytelling.</p>
+            </div>
+
+            <div class="card">
+                <h3>UI/UX Design</h3>
+                <p>Modern, user-friendly and aesthetic interfaces.</p>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats">
+            <div class="stat">
+                <h3>10+</h3>
+                <p>Years AI Experience</p>
+            </div>
+
+            <div class="stat">
+                <h3>25+</h3>
+                <p>Design Experience</p>
+            </div>
+
+            <div class="stat">
+                <h3>100+</h3>
+                <p>Projects Completed</p>
+            </div>
+
+            <div class="stat">
+                <h3>50+</h3>
+                <p>Happy Clients</p>
+            </div>
+        </section>
+
+        <!-- TYPING EFFECT -->
+        <script>
+            const texts = [
+                "AI Engineer",
+                "Data Scientist",
+                "Django Developer",
+                "3D Designer"
+            ];
+
+            let i = 0;
+            let j = 0;
+            let currentText = "";
+            let isDeleting = false;
+
+            function typeEffect() {
+                currentText = texts[i];
+
+                if (!isDeleting) {
+                    document.getElementById("typing").innerHTML = currentText.substring(0, j++);
+                } else {
+                    document.getElementById("typing").innerHTML = currentText.substring(0, j--);
+                }
+
+                if (j === currentText.length) {
+                    isDeleting = true;
+                    setTimeout(typeEffect, 1000);
+                    return;
+                }
+
+                if (j === 0) {
+                    isDeleting = false;
+                    i = (i + 1) % texts.length;
+                }
+
+                setTimeout(typeEffect, isDeleting ? 50 : 100);
+            }
+
+            typeEffect();
+        </script>
+
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 My Portfolio</p>
+        <p>Built with ❤️ using Django</p>
+    </footer>
+
+    <!-- JS -->
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+    </script>
+
+</body>
+</html>

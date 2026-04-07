@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block content %}
+    <!-- SERVICES -->
+<section class="services">
+
+    <div class="service-card">
+        <div class="icon">🤖</div>
+        <h3>AI & Machine Learning</h3>
+        <p>
+            Design and deploy intelligent systems using Deep Learning, NLP, and predictive analytics
+            to solve real-world business problems.
+        </p>
+    </div>
+
+    <div class="service-card">
+        <div class="icon">🌐</div>
+        <h3>Django Full Stack</h3>
+        <p>
+            Build scalable, secure, and high-performance web applications using Django, APIs,
+            and modern frontend integration.
+        </p>
+    </div>
+
+    <div class="service-card">
+        <div class="icon">🎬</div>
+        <h3>3D Animation & Visuals</h3>
+        <p>
+            Create cinematic animations, product visuals, and immersive experiences
+            for branding and storytelling.
+        </p>
+    </div>
+
+    <div class="service-card">
+        <div class="icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>
+            Craft intuitive, modern, and conversion-focused designs that enhance user experience
+            and engagement.
+        </p>
+    </div>
+
+    <div class="service-card">
+        <div class="icon">📊</div>
+        <h3>Data Science & Analytics</h3>
+        <p>
+            Transform raw data into actionable insights using visualization, dashboards,
+            and statistical modeling.
+        </p>
+    </div>
+
+    <div class="service-card">
+        <div class="icon">⚡</div>
+        <h3>Performance Optimization</h3>
+        <p>
+            Improve system performance, reduce load time, and scale applications efficiently
+            for enterprise-level usage.
+        </p>
+    </div>
+
+</section>
+
+<style>
+    .services {
+        margin-top: 80px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .service-card {
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 5px;
+        background: #00adb5;
+        top: 0;
+        left: 0;
+        transition: 0.3s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .service-card:hover::before {
+        height: 100%;
+        opacity: 0.05;
+    }
+
+    .icon {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .service-card h3 {
+        margin-bottom: 10px;
+        color: #222;
+    }
+
+    .service-card p {
+        color: #555;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+</style>
+{% endblock %}

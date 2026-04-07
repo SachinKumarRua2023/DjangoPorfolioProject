@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}About Me{% endblock %}
+
+{% block content %}
+
+<style>
+    .about-container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .about-hero {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .about-hero img {
+        width: 220px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .about-text h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .about-text p {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .section {
+        margin-top: 40px;
+    }
+
+    .section h3 {
+        margin-bottom: 15px;
+        color: #222;
+        border-left: 4px solid #00adb5;
+        padding-left: 10px;
+    }
+
+    .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .skill {
+        background: #00adb5;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+
+    .timeline {
+        border-left: 2px solid #ccc;
+        padding-left: 20px;
+    }
+
+    .timeline-item {
+        margin-bottom: 20px;
+    }
+
+    .timeline-item h4 {
+        margin-bottom: 5px;
+    }
+
+    .timeline-item span {
+        font-size: 14px;
+        color: gray;
+    }
+
+    .socials {
+        margin-top: 20px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .socials a {
+        text-decoration: none;
+        padding: 10px 15px;
+        background: #222;
+        color: white;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .socials a:hover {
+        background: #00adb5;
+    }
+
+    @media(max-width:768px){
+        .about-hero {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="about-container">
+
+    <!-- HERO -->
+    <div class="about-hero">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile">
+
+        <div class="about-text">
+            <h2>Hi, I'm Rahul Verma 👋</h2>
+            <p>
+                A highly experienced <b>Data Scientist, AI Engineer, and Creative Technologist</b> with over 
+                <b>10+ years in Data Science & AI</b> and <b>25+ years in design, 3D animation, and web development</b>.
+                I specialize in building intelligent systems, scalable web apps using Django, and visually stunning user experiences.
+            </p>
+        </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section">
+        <h3>Skills</h3>
+        <div class="skills">
+            <div class="skill">Python</div>
+            <div class="skill">Machine Learning</div>
+            <div class="skill">Deep Learning</div>
+            <div class="skill">Django</div>
+            <div class="skill">HTML/CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">3D Animation</div>
+            <div class="skill">UI/UX Design</div>
+            <div class="skill">Data Visualization</div>
+            <div class="skill">TensorFlow</div>
+        </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section">
+        <h3>Experience</h3>
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <h4>Senior AI Engineer</h4>
+                <span>2018 - Present</span>
+                <p>Leading AI projects, building ML pipelines, and deploying scalable systems.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h4>Data Scientist</h4>
+                <span>2014 - 2018</span>
+                <p>Worked on predictive modeling, NLP, and big data analytics.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h4>Creative Designer & 3D Artist</h4>
+                <span>2000 - 2014</span>
+                <p>Designed animations, UI/UX systems, and branding for global clients.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SOCIAL LINKS -->
+    <div class="section">
+        <h3>Connect with Me</h3>
+        <div class="socials">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+            <a href="#">Twitter</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
